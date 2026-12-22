@@ -7,391 +7,321 @@
 <meta name="description" content="Free, open-source animated wallpaper for macOS that grows a landscape around your desktop icons.">
 <meta property="og:title" content="Lichen, a living wallpaper for macOS">
 <meta property="og:description" content="A landscape that grows around your desktop icons. Free and open source.">
-<meta property="og:image" content="https://namecoder1.github.io/lichen/images/reef.jpg">
+<meta property="og:image" content="https://namecoder1.github.io/lichen/images/forest.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#eef2ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1c17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png">
 <style>
   :root {
-    --bg: #eef2ee; --surface: #ffffff; --ink: #15241e; --muted: #55655d; --line: #d3dcd6;
-    --primary: #1f4d3f; --on-primary: #ffffff; --soft: #e1e9e3; --lichen: #b9c95a; --xanth: #d9892a;
-    --display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --text: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+    --bg: #ffffff; --ink: #111614; --muted: #6b7470; --faint: #a3aaa6; --line: #e6e9e7; --soft: #f3f4f3; --card: #f4f4f2;
+    --btn: #0d0f0e; --on-btn: #ffffff;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f1c17; --surface: #16261f; --ink: #e3ece6; --muted: #98aaa1; --line: #284036;
-      --primary: #9fd8b8; --on-primary: #0f1c17; --soft: #1b2e26; --lichen: #c9d77a; --xanth: #eaa548;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0f1c17; --surface: #16261f; --ink: #e3ece6; --muted: #98aaa1; --line: #284036;
-    --primary: #9fd8b8; --on-primary: #0f1c17; --soft: #1b2e26; --lichen: #c9d77a; --xanth: #eaa548;
+    :root { --bg: #0d1210; --ink: #eef2f0; --muted: #9aa49f; --faint: #5f6965; --line: #222a27; --soft: #18201d; --card: #151c19;
+            --btn: #eef2f0; --on-btn: #0d1210; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--text); }
-  a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
-  a:hover { text-decoration-color: currentColor; }
-  :focus-visible { outline: 3px solid var(--xanth); outline-offset: 3px; border-radius: 6px; }
-  img { max-width: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #d9892a; outline-offset: 3px; border-radius: 8px; }
   html:not([lang="it"]) [data-it], html[lang="it"] [data-en], [hidden] { display: none !important; }
-
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
-  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 760px) { .wrap { padding: 0 40px; } }
 
   /* ---------- header ---------- */
-  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent);
-           backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
-           border-bottom: 1px solid transparent; transition: border-color .2s; }
-  header.scrolled { border-bottom-color: var(--line); }
-  header .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 9px; font: 700 20px/1 var(--display); text-decoration: none; margin-right: auto; }
+  header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent);
+           backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  header .bar { display: flex; align-items: center; gap: 10px; height: 72px; padding: 0 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; margin-right: auto; letter-spacing: -0.01em; }
   .brand img { width: 30px; height: 30px; }
-  nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
-  nav a { text-decoration: none; color: var(--muted); }
-  nav a:hover { color: var(--ink); }
-  .lang { font: 600 13px/1 var(--text); color: var(--muted); background: none; border: 1px solid var(--line);
-          border-radius: 999px; padding: 6px 10px; cursor: pointer; }
-  .lang:hover { color: var(--ink); border-color: var(--muted); }
-  @media (max-width: 640px) { nav .opt { display: none; } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none; cursor: pointer;
+         font: 600 15px/1.2 var(--font); border-radius: 999px; padding: 12px 20px; border: 0; background: var(--btn); color: var(--on-btn); }
+  .btn:hover { opacity: .85; }
+  .lang { position: relative; }
+  .lang summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 15px;
+                  border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary::after { content: ""; width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+                         transform: rotate(45deg) translate(-2px, -2px); }
+  .lang div { position: absolute; right: 0; top: calc(100% + 8px); background: var(--bg); border: 1px solid var(--line); border-radius: 16px;
+              padding: 6px; min-width: 150px; box-shadow: 0 16px 40px -16px rgba(0,0,0,.25); }
+  .lang button { display: block; width: 100%; text-align: left; font: 500 15px/1 var(--font); color: var(--ink); background: none; border: 0;
+                 padding: 11px 12px; border-radius: 10px; cursor: pointer; }
+  .lang button:hover, .lang button[aria-current="true"] { background: var(--soft); }
 
-  /* ---------- buttons ---------- */
-  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer;
-         font: 600 16px/1.2 var(--text); border-radius: 14px; padding: 13px 20px; border: 1px solid transparent; }
-  .btn.primary { background: var(--primary); color: var(--on-primary); }
-  .btn.primary:hover { filter: brightness(1.12); }
-  .btn svg { flex: none; }
-  .btn small { display: block; font-weight: 500; font-size: 13px; opacity: .78; }
-
-  /* ---------- hero ---------- */
-  .hero { padding-top: 40px; }
-  .hero-top { display: grid; gap: 28px; align-items: end; }
-  @media (min-width: 900px) { .hero-top { grid-template-columns: 1fr auto; gap: 48px; } }
-  h1 { font: 800 clamp(40px, 7vw, 76px)/1.02 var(--display); letter-spacing: -0.035em; margin: 0; max-width: 14ch; text-wrap: balance; }
-  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); margin: 20px 0 0; max-width: 34em; text-wrap: pretty; }
-  .hero-top > * { min-width: 0; }
-  .get { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
-  @media (min-width: 900px) { .get { justify-items: end; } }
-  .brew { display: flex; align-items: center; gap: 4px; background: var(--soft); border-radius: 12px; padding: 4px 4px 4px 14px;
-          font: 13.5px/1.3 var(--mono); max-width: 100%; }
-  .brew code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  .brew button { flex: none; font: 600 13px/1 var(--text); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
-                 border-radius: 9px; padding: 7px 10px; cursor: pointer; min-width: 64px; }
-
-  /* ---------- live desktop ---------- */
-  .demo { margin-top: 36px; }
-  .screen { position: relative; aspect-ratio: 16 / 10; border-radius: clamp(10px, 1.6vw, 18px); overflow: hidden;
-            background: var(--stage-bg, #1b7fa0); transition: background-color .4s;
-            box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 30px 80px -30px rgba(10, 40, 30, .45); }
-  .stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; }
-  .stage iframe { position: absolute; inset: 0; width: 1280px; height: 800px; border: 0; display: block; pointer-events: none;
-                  opacity: 0; transition: opacity .35s; }
+  /* ---------- hero: a live desktop ---------- */
+  .hero { padding: 0 12px; }
+  .screen { position: relative; height: calc(100svh - 84px); min-height: 540px; max-height: 1000px; border-radius: 34px; overflow: hidden;
+            background: var(--stage-bg, #4c5a34); transition: background-color .4s; }
+  @media (max-width: 640px) { .hero { padding: 0 8px; } .screen { border-radius: 26px; height: calc(100svh - 150px); } }
+  .stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; pointer-events: none; opacity: 0; transition: opacity .4s; }
   .stage iframe.on { opacity: 1; }
-  .desk { position: absolute; inset: 0; touch-action: none; cursor: default; user-select: none; -webkit-user-select: none; }
-  .menubar { position: absolute; left: 0; right: 0; top: 0; height: 28px; display: flex; align-items: center; gap: 18px;
-             padding: 0 14px; font: 500 13.5px/1 var(--text); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35);
-             background: rgba(255,255,255,.12); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); pointer-events: none; }
+  .desk { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .menubar { position: absolute; left: 0; right: 0; top: 0; height: 28px; display: flex; align-items: center; gap: 18px; padding: 0 16px;
+             font: 500 13.5px/1 -apple-system, system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35);
+             background: rgba(255,255,255,.14); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); pointer-events: none; }
   .menubar b { font-weight: 700; }
   .menubar .r { margin-left: auto; display: flex; align-items: center; gap: 16px; }
-  .menubar img { width: 17px; height: 17px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
-  .icon { position: absolute; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 4px;
-          cursor: grab; touch-action: none; }
+  .menubar img { width: 17px; height: 17px; }
+  .icon { position: absolute; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: grab; touch-action: none; }
   .icon.drag { cursor: grabbing; z-index: 2; }
   .icon .art { width: 64px; height: 64px; border-radius: 8px; padding: 2px; display: grid; place-items: center; }
   .icon .art svg { width: 60px; height: 60px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.28)); }
-  .icon span { font: 500 12.5px/1.25 var(--text); color: #fff; text-align: center; padding: 1px 5px; border-radius: 4px;
+  .icon span { font: 500 12.5px/1.25 -apple-system, system-ui, sans-serif; color: #fff; text-align: center; padding: 1px 5px; border-radius: 4px;
                text-shadow: 0 1px 3px rgba(0,0,0,.75), 0 0 1px rgba(0,0,0,.9); max-width: 92px; }
   .icon.sel .art { background: rgba(0,0,0,.24); }
   .icon.sel span { background: #2f6fd6; text-shadow: none; }
-  .tip { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px;
-         font: 600 15px/1.2 var(--text); color: #fff; background: rgba(12, 30, 24, .55);
-         backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: none; transition: opacity .5s; white-space: nowrap; }
+  .headline { position: absolute; margin: 0; pointer-events: none; width: 600px; color: var(--hero-ink, #fff); transition: color .4s;
+              text-shadow: var(--hero-shadow, 0 2px 20px rgba(0,0,0,.3)); text-transform: uppercase;
+              font: 300 60px/0.98 var(--font); letter-spacing: -0.045em; }
+  .headline b { display: block; font-weight: 800; font-style: italic; }
+  .narrow .headline { font-size: 46px; width: 440px; }
+  .cta { position: absolute; left: 0; right: 0; bottom: 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none; }
+  .cta .btn { pointer-events: auto; background: #0d0f0e; color: #fff; padding: 18px 38px; font-size: 18px; box-shadow: 0 14px 34px -12px rgba(0,0,0,.6); }
+  .tip { padding: 8px 15px; border-radius: 999px; font: 600 14px/1.2 var(--font); color: #fff; background: rgba(10, 20, 16, .5);
+         backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: opacity .5s; white-space: nowrap; }
   .tip.gone { opacity: 0; }
-
-  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; }
-  .themes { display: flex; gap: 6px; flex-wrap: wrap; }
-  .themes button { display: inline-flex; align-items: center; gap: 8px; font: 600 14px/1 var(--text); color: var(--ink);
-                   background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px 6px 6px; cursor: pointer; }
-  .themes button i { width: 20px; height: 20px; border-radius: 50%; background-size: cover; background-position: center; }
-  .themes button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-  .reseed { font: 600 14px/1 var(--text); color: var(--muted); background: none; border: 0; padding: 8px 4px; cursor: pointer;
-            display: inline-flex; gap: 6px; align-items: center; }
-  .reseed:hover { color: var(--ink); }
-  .controls .note { margin: 0 0 0 auto; color: var(--muted); font-size: 14px; }
-  @media (max-width: 760px) { .controls .note { margin: 0; flex-basis: 100%; } }
+  .picker { display: flex; gap: 6px; padding: 14px 4px 0; overflow-x: auto; scrollbar-width: none; align-items: center; }
+  .picker button { flex: none; display: inline-flex; align-items: center; gap: 8px; font: 600 14px/1 var(--font); color: var(--ink);
+                   background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 6px; cursor: pointer; }
+  .picker button i { width: 22px; height: 22px; border-radius: 50%; background-size: cover; background-position: center; }
+  .picker button[aria-pressed="true"] { background: var(--btn); color: var(--on-btn); border-color: var(--btn); }
+  .picker .reseed { border: 0; padding: 8px 10px; color: var(--muted); }
+  .picker .reseed:hover { color: var(--ink); }
 
   /* ---------- sections ---------- */
-  .film { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.6vw, 18px); background: #000;
-          box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); }
-  section { padding: 104px 0 0; }
-  h2 { font: 800 clamp(30px, 4.4vw, 46px)/1.08 var(--display); letter-spacing: -0.025em; margin: 0 0 14px; max-width: 18ch; text-wrap: balance; }
-  .intro { color: var(--muted); max-width: 38em; margin: 0 0 40px; font-size: 18px; text-wrap: pretty; }
-  h3 { font: 700 19px/1.3 var(--display); margin: 0 0 4px; }
+  section { padding-top: 150px; }
+  @media (max-width: 640px) { section { padding-top: 96px; } }
+  .lead { font: 600 clamp(34px, 5.2vw, 64px)/1.06 var(--font); letter-spacing: -0.045em; margin: 0 0 60px; max-width: 20ch; text-wrap: balance; }
+  .lead span { color: var(--faint); }
+  h2 { font: 600 clamp(32px, 4.4vw, 54px)/1.04 var(--font); letter-spacing: -0.045em; margin: 0 0 16px; text-wrap: balance; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 36em; margin: 0 0 44px; text-wrap: pretty; }
 
-  .steps { display: grid; gap: 28px; padding: 0; margin: 0; list-style: none; counter-reset: s; }
-  @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 36px; } }
-  .steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 16px; }
-  .steps li::before { content: counter(s); display: block; font: 800 40px/1 var(--display); color: var(--lichen); margin-bottom: 14px;
-                      -webkit-text-stroke: 1.5px var(--ink); }
-  .steps p { margin: 0; color: var(--muted); }
+  .cards { display: grid; gap: 10px; }
+  @media (min-width: 620px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .cards { grid-template-columns: repeat(4, 1fr); } }
+  .card { position: relative; overflow: hidden; border-radius: 22px; min-height: 520px; padding: 30px 28px 26px; display: flex; flex-direction: column;
+          color: #fff; background: var(--tint) var(--pic) var(--at, center) / auto 115% no-repeat; isolation: isolate; }
+  .card::before { content: ""; position: absolute; inset: 0; z-index: -1;
+                  background: linear-gradient(var(--tint) 18%, transparent 48%), linear-gradient(transparent 40%, var(--tint) 74%); }
+  .card h3 { margin: 0; font: 700 32px/0.98 var(--font); letter-spacing: -0.04em; text-transform: uppercase; text-wrap: balance; }
+  .card p { margin: auto 0 0; font-size: 15px; line-height: 1.5; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.32); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .pills span { font: 600 12.5px/1 var(--font); padding: 8px 11px; border-radius: 999px; background: rgba(255,255,255,.2);
+                backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 
-  .gallery { display: grid; gap: 40px 28px; }
-  @media (min-width: 720px) { .gallery { grid-template-columns: repeat(6, 1fr); }
-    .gallery figure { grid-column: span var(--span, 3); } }
+  .gallery { display: grid; gap: 40px 14px; }
+  @media (min-width: 640px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
   .gallery figure { margin: 0; }
-  .gallery .pic { display: block; position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--soft);
-                  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent); }
-  .gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .gallery figcaption { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-top: 14px; }
-  .gallery figcaption p { margin: 0; color: var(--muted); font-size: 15.5px; flex-basis: 100%; }
-  .gallery .try { font: 600 14px/1 var(--text); color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer;
-                  text-decoration: underline; text-decoration-color: var(--lichen); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  .gallery .src { font-size: 14px; color: var(--muted); }
+  .gallery .pic { display: block; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--soft); }
+  .gallery img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .gallery figure:hover img { transform: scale(1.03); }
+  .gallery figcaption { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .gallery h3 { margin: 0; font: 650 20px/1.2 var(--font); letter-spacing: -0.02em; }
+  .gallery figcaption p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .gallery .try, .gallery .src { margin-left: auto; font: 600 13px/1 var(--font); border-radius: 999px; padding: 8px 12px; white-space: nowrap; }
+  .gallery .try { background: var(--soft); color: var(--ink); border: 0; cursor: pointer; }
+  .gallery .try:hover { background: var(--line); }
+  .gallery .src { color: var(--muted); border: 1px solid var(--line); }
 
-  .features { display: grid; gap: 34px 40px; padding: 0; margin: 0; list-style: none; }
-  @media (min-width: 720px) { .features { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1040px) { .features { grid-template-columns: repeat(3, 1fr); } }
-  .features li { display: grid; grid-template-columns: 40px 1fr; gap: 0 14px; }
-  .features svg { width: 30px; height: 30px; color: var(--primary); margin-top: 2px; grid-row: span 2; }
-  .features p { margin: 0; color: var(--muted); }
+  .film { display: block; width: 100%; height: auto; border-radius: 22px; background: #000; }
 
-  .perf { display: grid; gap: 40px; align-items: start; }
-  @media (min-width: 900px) { .perf { grid-template-columns: 5fr 6fr; gap: 64px; } }
-  .perf .intro { margin-bottom: 18px; }
-  .perf ul { margin: 0; padding-left: 20px; color: var(--muted); }
-  .perf li { margin: 6px 0; }
-  .bars { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-  .bars h3 { margin-bottom: 18px; }
-  .bar { display: grid; grid-template-columns: 9.5em 1fr 3em; align-items: center; gap: 12px; font-size: 15px; margin: 10px 0; }
-  .bar .t { height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; }
-  .bar .t i { display: block; height: 100%; border-radius: 6px; background: var(--primary); min-width: 3px; }
-  .bar b { text-align: right; font-variant-numeric: tabular-nums; }
-  .bar.zero .t i { background: var(--lichen); }
-  .bars .foot { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); }
-  @media (max-width: 480px) { .bar { grid-template-columns: 7.5em 1fr 2.6em; font-size: 14px; } }
+  .plans { display: grid; gap: 10px; }
+  .plans > *, .plan .acts > * { min-width: 0; }
+  .plan .acts { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+  .plan { position: relative; overflow: hidden; background: var(--card); border-radius: 30px; padding: 36px 32px 200px; display: flex; flex-direction: column; }
+  .plan h2 { font-size: clamp(46px, 5vw, 64px); margin: 0 0 4px; }
+  .plan .price { font: 700 26px/1.2 var(--font); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .plan ul { margin: 0 0 28px; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .plan li { margin: 6px 0; }
+  .plan li::marker { color: var(--faint); }
+  .plan .acts { display: grid; gap: 10px; position: relative; z-index: 1; }
+  .plan .act { display: flex; align-items: center; justify-content: center; gap: 10px; flex-direction: column; text-decoration: none; font: 600 16px/1.2 var(--font);
+               background: var(--bg); color: var(--ink); border-radius: 24px; padding: 20px; border: 0; cursor: pointer; text-align: center; }
+  .plan .act:hover { box-shadow: inset 0 0 0 1px var(--line); }
+  .plan .act span { display: inline-flex; align-items: center; gap: 9px; }
+  .plan .act small { font: 500 12.5px/1 var(--font); color: var(--muted); }
+  .plan .act.dark { background: var(--btn); color: var(--on-btn); }
+  .plan .act.dark small { color: inherit; opacity: .7; }
+  .brew { display: flex; align-items: center; gap: 6px; background: var(--bg); border-radius: 24px; padding: 8px 8px 8px 18px; font: 13px/1.3 var(--mono); }
+  .brew code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .brew button { flex: none; font: 600 13px/1 var(--font); color: var(--ink); background: var(--soft); border: 0; border-radius: 999px; padding: 10px 14px; cursor: pointer; }
+  .plan .peek { position: absolute; right: -34px; bottom: -40px; width: 210px; aspect-ratio: 1; border-radius: 38px; background: center / cover;
+                transform: rotate(-14deg); box-shadow: 0 20px 50px -20px rgba(0,0,0,.45); }
 
-  .faq { max-width: 820px; }
-  .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary { list-style: none; cursor: pointer; padding: 20px 36px 20px 0; position: relative; font: 700 18px/1.35 var(--display); }
+  .faqs { display: grid; gap: 24px; }
+  @media (min-width: 900px) { .faqs { grid-template-columns: 1fr 2fr; gap: 60px; } }
+  .faqs .label { font-size: 16px; font-weight: 500; color: var(--muted); }
+  .faqs .label p { margin: 2px 0 0; color: var(--ink); }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; position: relative; padding: 28px 64px 28px 0; font: 500 clamp(19px, 2.2vw, 24px)/1.3 var(--font); letter-spacing: -0.02em; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; margin-top: -7px;
-                        border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
-  .faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
-  .faq details p { margin: -6px 0 20px; color: var(--muted); max-width: 40em; }
+  .faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; width: 42px; height: 42px; margin-top: -21px; border-radius: 50%;
+                        background: var(--soft); display: grid; place-items: center; font: 400 22px/1 var(--font); }
+  .faq details[open] summary::after { content: "\2013"; }
+  .faq details p { margin: -8px 0 28px; color: var(--muted); max-width: 42em; }
   .faq code { font: 14px var(--mono); background: var(--soft); padding: 2px 6px; border-radius: 6px; }
 
-  .support { margin-top: 104px; background: var(--primary); color: var(--on-primary); border-radius: 28px;
-             padding: clamp(28px, 5vw, 56px); display: grid; gap: 28px; }
-  @media (min-width: 900px) { .support { grid-template-columns: 1fr auto; align-items: end; } }
-  .support h2 { margin-bottom: 12px; }
-  .support p { margin: 0; max-width: 36em; opacity: .86; }
-  .support .acts { display: flex; flex-wrap: wrap; gap: 10px; }
-  .support .btn { background: var(--on-primary); color: var(--primary); }
-  .support .btn.line { background: transparent; color: var(--on-primary); border-color: color-mix(in srgb, var(--on-primary) 45%, transparent); }
-  .support .btn:hover { filter: brightness(1.06); }
-  .support .heart { color: var(--xanth); }
-
-  footer { padding: 56px 0 48px; color: var(--muted); font-size: 14px; }
-  footer .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 18px; }
-  footer p { margin: 6px 0; max-width: 60em; }
+  footer { margin-top: 150px; border-top: 1px solid var(--line); padding: 44px 0 52px; font-size: 14px; color: var(--muted); }
+  footer .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+  footer .brand { color: var(--ink); font-size: 17px; margin-right: 0; }
+  footer .brand small { font-weight: 500; color: var(--muted); font-size: 14px; margin-left: 4px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-left: auto; }
+  footer .links a { text-decoration: none; }
+  footer .links a:hover { color: var(--ink); }
+  footer .legal { margin: 26px 0 0; max-width: 62em; font-size: 13px; color: var(--faint); }
 </style>
 </head>
 <body>
-<header id="top">
-  <div class="wrap">
+<header>
+  <div class="bar">
     <a class="brand" href="#"><img src="icon.png" alt="" width="30" height="30">Lichen</a>
-    <nav>
-      <a class="opt" href="#themes"><span data-en>Themes</span><span data-it>Temi</span></a>
-      <a class="opt" href="#faq">FAQ</a>
-      <a class="opt" href="#support"><span data-en>Support</span><span data-it>Sostieni</span></a>
-      <a href="https://github.com/namecoder1/lichen">GitHub</a>
-      <button class="lang" id="lang" type="button" aria-label="Italiano / English">IT</button>
-    </nav>
+    <a class="btn" href="#get"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg><span data-en>Download</span><span data-it>Scarica</span></a>
+    <details class="lang" id="lang"><summary id="lang-now">English</summary>
+      <div><button type="button" data-l="en">English</button><button type="button" data-l="it">Italiano</button></div></details>
   </div>
 </header>
 
 <main>
-<div class="wrap hero">
-  <div class="hero-top">
-    <div>
-      <h1 data-en>A landscape that grows around your desktop icons.</h1>
-      <h1 data-it>Un paesaggio che cresce attorno alle icone del desktop.</h1>
-      <p class="lede" data-en>Lichen is a living wallpaper for macOS. Move a file and the coast follows it. Free and open source, with no account and no ads.</p>
-      <p class="lede" data-it>Lichen è uno sfondo vivo per macOS. Sposti un file e la costa lo segue. Gratis e open source, senza account né pubblicità.</p>
+<div class="hero" id="demo">
+  <div class="screen" id="screen">
+    <div class="stage" id="stage">
+      <iframe id="theme" title="Lichen theme" tabindex="-1" aria-hidden="true"></iframe>
+      <div class="desk" id="desk" role="application" aria-label="Interactive demo: drag the icons"></div>
+      <h1 class="headline" id="headline"><span data-en>A wallpaper that <b>grows around your icons</b></span><span data-it>Uno sfondo che <b>cresce attorno alle tue icone</b></span></h1>
+      <div class="menubar" aria-hidden="true"><b>Finder</b><span data-en>File</span><span data-it>Archivio</span><span data-en>Edit</span><span data-it>Modifica</span><span data-en>View</span><span data-it>Vista</span>
+        <span class="r"><img src="icon.png" alt=""><span id="clock">9:41</span></span></div>
     </div>
-    <div class="get">
-      <a class="btn primary" id="dl" href="https://github.com/namecoder1/lichen/releases/latest">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m-4.5-4.5L10 13l4.5-4.5M4 17h12"/></svg>
-        <span><span data-en>Download for Mac</span><span data-it>Scarica per Mac</span><small id="dl-meta">macOS 13+, Apple Silicon &amp; Intel</small></span>
-      </a>
-      <div class="brew"><code id="brew-cmd">brew install --cask namecoder1/tap/lichen</code>
-        <button type="button" id="copy"><span data-en>Copy</span><span data-it>Copia</span></button></div>
+    <div class="cta">
+      <div class="tip" id="tip"><span data-en>Drag an icon and watch</span><span data-it>Trascina un'icona e guarda</span></div>
+      <a class="btn dl" href="https://github.com/namecoder1/lichen/releases/latest"><span data-en>Download free for Mac</span><span data-it>Scarica gratis per Mac</span></a>
     </div>
   </div>
-
-  <div class="demo" id="demo">
-    <div class="screen" id="screen">
-      <div class="stage" id="stage">
-        <iframe id="theme" title="Lichen theme" tabindex="-1" aria-hidden="true"></iframe>
-        <div class="desk" id="desk" role="application" aria-label="Interactive demo: drag the icons, click the water"></div>
-        <div class="menubar" aria-hidden="true"><b>Finder</b><span data-en>File</span><span data-it>Archivio</span><span data-en>Edit</span><span data-it>Modifica</span><span data-en>View</span><span data-it>Vista</span>
-          <span class="r"><img src="icon.png" alt=""><span id="clock">9:41</span></span></div>
-        <div class="tip" id="tip"><span data-en>Drag an icon. Click the water.</span><span data-it>Trascina un'icona. Clicca sull'acqua.</span></div>
-      </div>
-    </div>
-    <div class="controls">
-      <div class="themes" id="picker" role="group" aria-label="Theme"></div>
-      <button class="reseed" id="reseed" type="button">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>
-        <span data-en>New landscape</span><span data-it>Nuovo paesaggio</span></button>
-      <p class="note"><span data-en>This is the real theme engine, running in your browser.</span><span data-it>È il vero motore dei temi, nel tuo browser.</span></p>
-    </div>
-  </div>
+  <div class="picker" id="picker" role="group" aria-label="Theme"></div>
 </div>
 
 <div class="wrap">
-  <section id="film">
-    <h2 data-en>On a real Mac</h2><h2 data-it>Su un Mac vero</h2>
-    <p class="intro" data-en>Two minutes with all seven themes: icons moving, settings changing, the landscape following.</p>
-    <p class="intro" data-it>Due minuti con tutti e sette i temi: icone che si spostano, regolazioni che cambiano, il paesaggio che segue.</p>
-    <video class="film" controls muted playsinline preload="none" poster="media/tour-poster.jpg" width="1600" height="1039">
-      <source src="media/lichen-tour.mp4" type="video/mp4">
-    </video>
-  </section>
-
-  <section id="start">
-    <h2 data-en>Up and running in a minute</h2><h2 data-it>Pronto in un minuto</h2>
-    <ol class="steps">
-      <li><h3 data-en>Download</h3><h3 data-it>Scarica</h3>
-        <p data-en>Get the app from GitHub or Homebrew and move it to Applications. It's signed and notarized by Apple.</p>
-        <p data-it>Scarica l'app da GitHub o con Homebrew e spostala in Applicazioni. È firmata e notarizzata da Apple.</p></li>
-      <li><h3 data-en>Allow Accessibility</h3><h3 data-it>Consenti l'accessibilità</h3>
-        <p data-en>macOS asks once. Lichen uses it only to read where your icons are, never their names or contents.</p>
-        <p data-it>macOS lo chiede una volta. Lichen lo usa solo per sapere dove sono le icone, mai nomi o contenuti.</p></li>
-      <li><h3 data-en>Pick a landscape</h3><h3 data-it>Scegli un paesaggio</h3>
-        <p data-en>Click the leaf in the menu bar to switch themes, tune each one and set it on the lock screen.</p>
-        <p data-it>Clicca la foglia nella barra dei menu per cambiare tema, regolarlo e metterlo nella schermata di blocco.</p></li>
-    </ol>
+  <section id="features">
+    <h2 class="lead" data-en>Lichen reads where your icons sit <span>and grows a living landscape around them.</span></h2>
+    <h2 class="lead" data-it>Lichen guarda dove sono le tue icone <span>e ci fa crescere attorno un paesaggio vivo.</span></h2>
+    <div class="cards">
+      <article class="card" style="--tint:#4b3a1a;--pic:url(images/forest.jpg);--at:24% center">
+        <h3 data-en>Knows your icons</h3><h3 data-it>Conosce le tue icone</h3>
+        <p data-en>Lichen asks Finder only where each icon sits, never file names or contents, and keeps the scenery clear of them.</p>
+        <p data-it>Lichen chiede al Finder solo dove sta ogni icona, mai nomi o contenuti dei file, e tiene il paesaggio lontano da lì.</p>
+        <div class="pills"><span data-en>Position only</span><span data-it>Solo la posizione</span><span data-en>Nothing uploaded</span><span data-it>Niente caricato</span></div></article>
+      <article class="card" style="--tint:#0f5a70;--pic:url(images/reef.jpg);--at:62% center">
+        <h3 data-en>Regrows as you move</h3><h3 data-it>Ricresce quando sposti</h3>
+        <p data-en>Drag a file and the coast, the reef or the forest reshapes around it. Every launch grows a landscape you have not seen.</p>
+        <p data-it>Sposti un file e la costa, la barriera o il bosco gli si riadattano attorno. A ogni avvio cresce un paesaggio mai visto.</p>
+        <div class="pills"><span data-en>Smooth morph</span><span data-it>Transizione morbida</span><span data-en>Unique to you</span><span data-it>Solo tuo</span></div></article>
+      <article class="card" style="--tint:#4d5238;--pic:url(images/zen.jpg);--at:40% center">
+        <h3 data-en>Quiet by design</h3><h3 data-it>Discreto per natura</h3>
+        <p data-en>It stops drawing when windows cover the desktop and lowers its resolution on battery. The Zen garden uses no GPU at all.</p>
+        <p data-it>Smette di disegnare quando le finestre coprono il desktop e abbassa la risoluzione a batteria. Il giardino zen non usa la GPU.</p>
+        <div class="pills"><span data-en>Auto-pause</span><span data-it>Pausa automatica</span><span data-en>Battery aware</span><span data-it>Attento alla batteria</span></div></article>
+      <article class="card" style="--tint:#1c3f86;--pic:url(images/pixel.jpg);--at:30% center">
+        <h3 data-en>Made for the Mac</h3><h3 data-it>Fatto per il Mac</h3>
+        <p data-en>A small menu bar app with lock screen, screen saver, a theme per display and Sparkle updates. Intel and Apple Silicon.</p>
+        <p data-it>Una piccola app nella barra dei menu, con schermata di blocco, salvaschermo, un tema per monitor e aggiornamenti Sparkle. Intel e Apple Silicon.</p>
+        <div class="pills"><span>macOS 13+</span><span data-en>Lock screen</span><span data-it>Schermata di blocco</span></div></article>
+    </div>
   </section>
 
   <section id="themes">
-    <h2 data-en>Seven landscapes</h2><h2 data-it>Sette paesaggi</h2>
-    <p class="intro" data-en>Each launch grows a different one: new coasts, new islands, new furrows in the gravel. Five of them you can try right here.</p>
-    <p class="intro" data-it>A ogni avvio ne cresce uno diverso: coste nuove, isole nuove, nuovi solchi nella ghiaia. Cinque li puoi provare qui.</p>
+    <h2 data-en>Six landscapes</h2><h2 data-it>Sei paesaggi</h2>
+    <p class="sub" data-en>Each one is grown again at every launch. Four of them run right here in your browser.</p>
+    <p class="sub" data-it>Ognuno ricresce diverso a ogni avvio. Quattro girano qui, nel tuo browser.</p>
     <div class="gallery" id="gallery"></div>
   </section>
 
-  <section>
-    <h2 data-en>Made for the Mac</h2><h2 data-it>Fatto per il Mac</h2>
-    <p class="intro" data-en>A small menu bar app that stays out of the way.</p>
-    <p class="intro" data-it>Una piccola app nella barra dei menu che non si fa notare.</p>
-    <ul class="features">
-      <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="15" cy="15" r="3"/><circle cx="15" cy="15" r="8" opacity=".6"/><circle cx="15" cy="15" r="13" opacity=".3"/></svg>
-        <h3 data-en>Click the water</h3><h3 data-it>Clicca sull'acqua</h3>
-        <p data-en>A ripple spreads where you click the desktop. On maps, a pencil mark.</p><p data-it>Un'onda si allarga dove clicchi il desktop. Sulle mappe, un segno di matita.</p></li>
-      <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 21h24M8 21a7 7 0 0 1 14 0M15 6v3M6.5 10l2 2M23.5 10l-2 2"/></svg>
-        <h3 data-en>Follows the sun</h3><h3 data-it>Segue il sole</h3>
-        <p data-en>Golden hour, blue hour and night, estimated from your time zone. No location access.</p><p data-it>Ora d'oro, ora blu e notte, stimate dal fuso orario. Senza accesso alla posizione.</p></li>
-      <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="13" width="16" height="12" rx="2.5"/><path d="M10.5 13V9.5a4.5 4.5 0 0 1 9 0V13"/></svg>
-        <h3 data-en>Lock screen and screen saver</h3><h3 data-it>Blocco e salvaschermo</h3>
-        <p data-en>Your landscape behind the login window, or animated as a screen saver.</p><p data-it>Il paesaggio dietro la finestra di login, o animato come salvaschermo.</p></li>
-      <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="15" height="11" rx="2"/><rect x="13" y="12" width="15" height="11" rx="2"/></svg>
-        <h3 data-en>Every display</h3><h3 data-it>Tutti gli schermi</h3>
-        <p data-en>A different theme on each monitor, rotating every hour, every day or at each launch.</p><p data-it>Un tema diverso per monitor, a rotazione ogni ora, ogni giorno o a ogni avvio.</p></li>
-      <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h20M5 15h20M5 21h20"/><circle cx="11" cy="9" r="2.5" fill="var(--bg)"/><circle cx="19" cy="15" r="2.5" fill="var(--bg)"/><circle cx="9" cy="21" r="2.5" fill="var(--bg)"/></svg>
-        <h3 data-en>Tune each theme</h3><h3 data-it>Ogni tema si regola</h3>
-        <p data-en>Island size, palms, kayaks, clouds, zen rings: each theme has its own sliders.</p><p data-it>Grandezza delle isole, palme, kayak, nuvole, cerchi zen: ogni tema ha i suoi cursori.</p></li>
-      <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4v14m-5-5 5 5 5-5M6 24h18"/></svg>
-        <h3 data-en>Updates itself</h3><h3 data-it>Si aggiorna da solo</h3>
-        <p data-en>New versions arrive through the app (Sparkle) or Homebrew.</p><p data-it>Le nuove versioni arrivano dall'app (Sparkle) o da Homebrew.</p></li>
-    </ul>
-  </section>
-
-  <section id="light">
-    <div class="perf">
-      <div>
-        <h2 data-en>Gentle on your Mac</h2><h2 data-it>Leggero sul tuo Mac</h2>
-        <p class="intro" data-en>A wallpaper shouldn't spin your fans. Lichen draws only when someone can see it.</p>
-        <p class="intro" data-it>Uno sfondo non deve far partire le ventole. Lichen disegna solo quando qualcuno lo vede.</p>
-        <ul>
-          <li data-en>Pauses when windows cover the desktop, slows down when it's barely visible or you step away.</li>
-          <li data-it>Si ferma quando le finestre coprono il desktop, rallenta quando si vede poco o ti allontani.</li>
-          <li data-en>Lower resolution on battery, in Low Power Mode, on Intel Macs and when the Mac runs hot.</li>
-          <li data-it>Risoluzione più bassa a batteria, in risparmio energetico, sui Mac Intel e quando il Mac scalda.</li>
-          <li data-en>Static themes draw once and then use no GPU at all.</li>
-          <li data-it>I temi statici disegnano una volta e poi non usano la GPU.</li>
-        </ul>
+  <section id="get">
+    <div class="plans">
+      <div class="plan">
+        <h2>Lichen</h2><p class="price">$0</p>
+        <ul><li data-en>Every theme and every setting, free forever</li><li data-it>Ogni tema e ogni regolazione, gratis per sempre</li>
+            <li data-en>No account, no ads, no paid edition</li><li data-it>Niente account, pubblicità o edizione a pagamento</li></ul>
+        <div class="acts">
+          <a class="act dark dl" href="https://github.com/namecoder1/lichen/releases/latest"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11l4-3.5M3 14h10"/></svg><span data-en>Download for Mac</span><span data-it>Scarica per Mac</span></span><small id="dl-meta">macOS 13+, Apple Silicon &amp; Intel</small></a>
+          <div class="brew"><code id="brew-cmd">brew install --cask namecoder1/tap/lichen</code><button type="button" id="copy"><span data-en>Copy</span><span data-it>Copia</span></button></div>
+        </div>
+        <i class="peek" style="background-image:url(images/forest.jpg)"></i>
       </div>
-      <div class="bars" id="bars">
-        <h3 data-en>GPU use with the desktop fully visible</h3><h3 data-it>Uso della GPU con il desktop tutto visibile</h3>
-        <p class="foot" data-en>Balanced quality, MacBook Pro M3 Pro. With windows over the desktop every theme drops to 0%.
-          <a href="https://github.com/namecoder1/lichen/blob/main/docs/benchmarks/README.md">Full benchmarks</a></p>
-        <p class="foot" data-it>Qualità bilanciata, MacBook Pro M3 Pro. Con le finestre sopra il desktop ogni tema scende a 0%.
-          <a href="https://github.com/namecoder1/lichen/blob/main/docs/benchmarks/README.md">Tutti i benchmark</a></p>
+      <div class="plan">
+        <h2>Open</h2><p class="price">GPL-3.0</p>
+        <ul><li data-en>Read every line, or build it yourself</li><li data-it>Leggi ogni riga, o compilalo da te</li>
+            <li data-en>Signed and notarized by Apple</li><li data-it>Firmato e notarizzato da Apple</li></ul>
+        <div class="acts">
+          <a class="act" href="https://github.com/namecoder1/lichen"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</span></a>
+          <a class="act" href="https://github.com/namecoder1/lichen/blob/main/CHANGELOG.md"><span data-en>What's new</span><span data-it>Novità</span></a>
+        </div>
+        <i class="peek" style="background-image:url(images/reef.jpg)"></i>
+      </div>
+      <div class="plan">
+        <h2 data-en>Support</h2><h2 data-it>Sostieni</h2><p class="price" data-en>If you like it</p><p class="price" data-it>Se ti piace</p>
+        <ul><li data-en>Pays the Apple fee, new themes and macOS updates</li><li data-it>Paga la quota Apple, i nuovi temi e gli aggiornamenti per macOS</li>
+            <li data-en>Unlocks nothing: everything is already free</li><li data-it>Non sblocca nulla: è già tutto gratis</li></ul>
+        <div class="acts">
+          <a class="act" href="https://github.com/sponsors/namecoder1"><span><span style="color:#d9892a" aria-hidden="true">♥</span> GitHub Sponsors</span></a>
+          <a class="act" href="https://ko-fi.com/namecoder1"><span>Ko-fi</span></a>
+        </div>
+        <i class="peek" style="background-image:url(images/pixel.jpg)"></i>
       </div>
     </div>
   </section>
 
   <section id="faq">
-    <h2 data-en>Questions</h2><h2 data-it>Domande</h2>
-    <div class="faq">
+    <div class="faqs">
+      <div class="label">FAQ<p data-en>The questions we hear most.</p><p data-it>Le domande più frequenti.</p></div>
+      <div class="faq">
       <details><summary><span data-en>Is it really free?</span><span data-it>È davvero gratis?</span></summary>
         <p data-en>Yes. Lichen is free software under the GPL-3.0: no ads, no account, no paid tier. Donations are welcome and unlock nothing, because everything is already unlocked.</p>
         <p data-it>Sì. Lichen è software libero sotto GPL-3.0: niente pubblicità, niente account, niente versione a pagamento. Le donazioni sono benvenute e non sbloccano nulla, perché è già tutto sbloccato.</p></details>
-      <details><summary><span data-en>Why does it ask for Accessibility access?</span><span data-it>Perché chiede l'accesso all'accessibilità?</span></summary>
-        <p data-en>It's the only way to ask Finder where the desktop icons are. Lichen reads their positions and nothing else, never file names or contents. You can revoke it any time in System Settings, Privacy &amp; Security.</p>
-        <p data-it>È l'unico modo per chiedere al Finder dove sono le icone del desktop. Lichen legge le posizioni e nient'altro, mai nomi o contenuti dei file. Puoi revocarlo quando vuoi in Impostazioni di Sistema, Privacy e sicurezza.</p></details>
-      <details><summary><span data-en>Does it collect any data?</span><span data-it>Raccoglie dati?</span></summary>
-        <p data-en>No. The only network request is the daily update check to GitHub. No analytics, no tracking. Clicks on the desktop are watched only to draw ripples, and you can turn that off.</p>
-        <p data-it>No. L'unica connessione è il controllo giornaliero degli aggiornamenti su GitHub. Niente statistiche, niente tracciamento. I clic sul desktop servono solo a disegnare le onde, e puoi disattivarli.</p></details>
-      <details><summary><span data-en>Will it drain my battery?</span><span data-it>Consuma la batteria?</span></summary>
-        <p data-en>Very little. Most of the day your desktop is covered by windows, and then Lichen is paused. On battery it renders at lower resolution, and the static themes cost nothing once drawn.</p>
-        <p data-it>Pochissimo. Per gran parte del giorno il desktop è coperto dalle finestre, e Lichen resta in pausa. A batteria disegna a risoluzione più bassa, e i temi statici una volta disegnati non costano nulla.</p></details>
-      <details><summary><span data-en>Which Macs does it run on?</span><span data-it>Su quali Mac funziona?</span></summary>
-        <p data-en>macOS 13 Ventura or later, on Apple Silicon and Intel. On macOS 26 the menu bar panel uses Liquid Glass.</p>
-        <p data-it>macOS 13 Ventura o successivo, su Apple Silicon e Intel. Su macOS 26 il pannello nella barra dei menu usa Liquid Glass.</p></details>
-      <details><summary><span data-en>Which languages does it speak?</span><span data-it>In che lingue è?</span></summary>
-        <p data-en>English and Italian. Lichen follows the language of your Mac.</p>
-        <p data-it>Inglese e italiano. Lichen segue la lingua del tuo Mac.</p></details>
+      <details><summary><span data-en>Does it read my files?</span><span data-it>Legge i miei file?</span></summary>
+        <p data-en>No. macOS asks once for Accessibility access, the only way to ask Finder where the desktop icons are. Lichen reads their positions and nothing else. The only network request is the daily update check to GitHub; there are no analytics.</p>
+        <p data-it>No. macOS chiede una volta l'accesso all'accessibilità, l'unico modo per chiedere al Finder dove sono le icone. Lichen legge le posizioni e nient'altro. L'unica connessione è il controllo giornaliero degli aggiornamenti su GitHub; nessuna statistica.</p></details>
+      <details><summary><span data-en>Will it slow down my Mac or drain the battery?</span><span data-it>Rallenta il Mac o consuma la batteria?</span></summary>
+        <p data-en>Very little. Most of the day windows cover the desktop and Lichen is paused. With the desktop fully visible, the animated themes measured so far use about 3 to 15% of an M3 Pro's GPU, and the Zen garden uses none once drawn. On battery it renders at a lower resolution. <a href="https://github.com/namecoder1/lichen/blob/main/docs/benchmarks/README.md">Benchmarks</a></p>
+        <p data-it>Pochissimo. Per gran parte del giorno le finestre coprono il desktop e Lichen resta in pausa. Con il desktop tutto visibile i temi animati misurati finora usano dal 3 al 15% della GPU di un M3 Pro, e il giardino zen, una volta disegnato, niente. A batteria disegna a risoluzione più bassa. <a href="https://github.com/namecoder1/lichen/blob/main/docs/benchmarks/README.md">Benchmark</a></p></details>
+      <details><summary><span data-en>Which Macs are supported?</span><span data-it>Su quali Mac funziona?</span></summary>
+        <p data-en>macOS 13 Ventura or later, on Apple Silicon and Intel. It works on every display, with a different theme on each one if you like.</p>
+        <p data-it>macOS 13 Ventura o successivo, su Apple Silicon e Intel. Funziona su tutti i monitor, anche con un tema diverso per ciascuno.</p></details>
+      <details><summary><span data-en>What happens when I click the desktop?</span><span data-it>Cosa succede se clicco sul desktop?</span></summary>
+        <p data-en>On the water themes, Beach, Coral reef and Pixel RPG, a ripple spreads where you click. You can turn it off in the panel.</p>
+        <p data-it>Nei temi d'acqua, Spiaggia, Barriera corallina e Pixel RPG, un'onda si allarga dove clicchi. Puoi disattivarla dal pannello.</p></details>
       <details><summary><span data-en>How do I uninstall it?</span><span data-it>Come si disinstalla?</span></summary>
         <p data-en>Quit Lichen from its menu and move it to the Trash. With Homebrew: <code>brew uninstall --cask lichen</code>.</p>
         <p data-it>Esci da Lichen dal suo menu e spostalo nel Cestino. Con Homebrew: <code>brew uninstall --cask lichen</code>.</p></details>
       <details><summary><span data-en>Is this Deskland?</span><span data-it>È Deskland?</span></summary>
-        <p data-en>No. Lichen is an independent Mac app inspired by <a href="https://deskland.app">Deskland</a> for Windows. The Beach and Meadow themes come from <a href="https://github.com/BLEZZ0102/Deskland">Deskland Preview</a> (GPL-3.0). Lichen is not affiliated with or endorsed by Deskland.</p>
-        <p data-it>No. Lichen è un'app indipendente per Mac ispirata a <a href="https://deskland.app">Deskland</a> per Windows. I temi Spiaggia e Prato vengono da <a href="https://github.com/BLEZZ0102/Deskland">Deskland Preview</a> (GPL-3.0). Lichen non è affiliato né approvato da Deskland.</p></details>
+        <p data-en>No. Lichen is an independent, free Mac app inspired by <a href="https://deskland.app">Deskland</a>, a commercial app for Windows with a macOS beta. Beach and Meadow come from its open-source edition, <a href="https://github.com/BLEZZ0102/Deskland">Deskland Preview</a> (GPL-3.0). Lichen is not affiliated with or endorsed by Deskland.</p>
+        <p data-it>No. Lichen è un'app per Mac indipendente e gratuita, ispirata a <a href="https://deskland.app">Deskland</a>, un'app commerciale per Windows con una beta per macOS. Spiaggia e Prato vengono dalla sua edizione open source, <a href="https://github.com/BLEZZ0102/Deskland">Deskland Preview</a> (GPL-3.0). Lichen non è affiliato né approvato da Deskland.</p></details>
+      </div>
     </div>
   </section>
-
-  <div class="support" id="support">
-    <div>
-      <h2 data-en>Keep Lichen growing</h2><h2 data-it>Fai crescere Lichen</h2>
-      <p data-en>Lichen is made in spare time and will stay free. Donations pay for the Apple developer fee that keeps it signed, for new themes and for keeping up with every macOS release.</p>
-      <p data-it>Lichen è fatto nel tempo libero e resterà gratis. Le donazioni pagano la quota sviluppatore Apple che lo tiene firmato, i nuovi temi e gli aggiornamenti per ogni versione di macOS.</p>
-    </div>
-    <div class="acts">
-      <a class="btn" href="https://github.com/sponsors/namecoder1"><span class="heart" aria-hidden="true">♥</span> GitHub Sponsors</a>
-      <a class="btn" href="https://ko-fi.com/namecoder1">Ko-fi</a>
-      <a class="btn line" href="https://github.com/namecoder1/lichen"><span data-en>Star on GitHub</span><span data-it>Stella su GitHub</span></a>
-    </div>
-  </div>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="links">
-      <a href="https://github.com/namecoder1/lichen">GitHub</a>
-      <a href="https://github.com/namecoder1/lichen/releases"><span data-en>Releases</span><span data-it>Versioni</span></a>
-      <a href="https://github.com/namecoder1/lichen/blob/main/CHANGELOG.md">Changelog</a>
-      <a href="https://github.com/namecoder1/lichen/issues/new/choose"><span data-en>Report a problem</span><span data-it>Segnala un problema</span></a>
-      <a href="https://github.com/namecoder1/lichen/discussions"><span data-en>Discussions</span><span data-it>Discussioni</span></a>
+    <div class="row">
+      <a class="brand" href="#"><img src="icon.png" alt="" width="26" height="26">Lichen <small data-en>A living wallpaper for macOS.</small><small data-it>Uno sfondo vivo per macOS.</small></a>
+      <div class="links">
+        <a href="https://github.com/namecoder1/lichen/releases"><span data-en>Releases</span><span data-it>Versioni</span></a>
+        <a href="https://github.com/namecoder1/lichen/issues/new/choose"><span data-en>Report a problem</span><span data-it>Segnala un problema</span></a>
+        <a href="https://github.com/namecoder1/lichen/discussions"><span data-en>Discussions</span><span data-it>Discussioni</span></a>
+        <a href="https://github.com/namecoder1/lichen">GitHub</a>
+      </div>
     </div>
-    <p data-en>Lichen is free software under the GPL-3.0. The Beach and Meadow themes come from Deskland Preview (GPL-3.0). Lichen is an independent project, inspired by Deskland for Windows and not affiliated with or endorsed by it.</p>
-    <p data-it>Lichen è software libero sotto GPL-3.0. I temi Spiaggia e Prato vengono da Deskland Preview (GPL-3.0). Lichen è un progetto indipendente, ispirato a Deskland per Windows, non affiliato né approvato da Deskland.</p>
+    <p class="legal" data-en>Lichen is free software under the GPL-3.0. Beach and Meadow come from Deskland Preview (GPL-3.0). Lichen is an independent project, inspired by Deskland and not affiliated with or endorsed by it.</p>
+    <p class="legal" data-it>Lichen è software libero sotto GPL-3.0. Spiaggia e Prato vengono da Deskland Preview (GPL-3.0). Lichen è un progetto indipendente, ispirato a Deskland, non affiliato né approvato da Deskland.</p>
   </div>
 </footer>
 
@@ -425,74 +355,98 @@
     <path d="M16 31h27M16 38h27M25 24v22M34 24v22" stroke="#3aa863" stroke-width="1.5"/>
   </symbol>
 </svg>
-
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
 const it = () => root.lang === 'it';
 
-/* ---------- temi ---------- */
+/* ---------- themes ---------- */
 const THEMES = [
-  { id: 'reef', span: 3, live: true, bg: '#1b7fa0', img: 'images/reef.jpg', en: 'Coral reef', it: 'Barriera corallina',
+  { id: 'forest', live: true, bg: '#4c5a34', img: 'images/forest.jpg', en: 'Autumn forest', it: 'Bosco d\'autunno',
+    den: 'A clearing for every icon, with wind, mist and passing birds.', dit: 'Una radura per ogni icona, con vento, nebbia e uccelli di passaggio.' },
+  { id: 'reef', live: true, ripples: true, ink: '#3a2c12', bg: '#1b7fa0', img: 'images/reef.jpg', en: 'Coral reef', it: 'Barriera corallina',
     den: 'Sandbanks ringed by coral, caustics on the sand and a school of fish.', dit: 'Banchi di sabbia circondati dai coralli, caustiche sul fondo e un banco di pesci.' },
-  { id: 'blueprint', span: 3, live: true, bg: '#1d4f86', img: 'images/blueprint.jpg', en: 'Blueprint', it: 'Blueprint',
-    den: 'Drafting paper with dimensioned outlines around every icon.', dit: 'Carta da disegno tecnico con le quote attorno a ogni icona.' },
-  { id: 'beach', span: 2, img: 'images/beach.webp', en: 'Beach', it: 'Spiaggia',
-    den: 'Turquoise coasts, kayaks, palms and gulls.', dit: 'Coste turchesi, kayak, palme e gabbiani.' },
-  { id: 'meadow', span: 2, img: 'images/meadow.webp', en: 'Meadow', it: 'Prato',
-    den: 'Rolling grass, drifting clouds, a kite and a kitten.', dit: 'Erba mossa dal vento, nuvole, un aquilone e un gattino.' },
-  { id: 'zen', span: 2, live: true, bg: '#dcd7c9', img: 'images/zen.jpg', en: 'Zen garden', it: 'Giardino zen',
+  { id: 'zen', live: true, bg: '#dcd7c9', img: 'images/zen.jpg', en: 'Zen garden', it: 'Giardino zen',
     den: 'Moss islands in raked gravel, rocks and maple leaves.', dit: 'Isole di muschio nella ghiaia rastrellata, rocce e foglie d\'acero.' },
-  { id: 'pixel', span: 3, live: true, bg: '#3f8fd0', img: 'images/pixel.jpg', en: 'Pixel RPG', it: 'Pixel RPG',
+  { id: 'pixel', live: true, ripples: true, bg: '#3f8fd0', img: 'images/pixel.jpg', en: 'Pixel RPG', it: 'Pixel RPG',
     den: 'A 16-bit world map with forests, flowers and pixel waves.', dit: 'Una mappa a 16 bit con boschi, fiori e onde a pixel.' },
-  { id: 'topo', span: 3, live: true, bg: '#e8e4d6', img: 'images/topo.jpg', en: 'Topographic', it: 'Topografica',
-    den: 'Contour lines, hypsometric tints and lakes.', dit: 'Curve di livello, tinte altimetriche e laghi.' },
+  { id: 'beach', img: 'images/beach.webp', en: 'Beach', it: 'Spiaggia',
+    den: 'Turquoise coasts, kayaks, palms and gulls.', dit: 'Coste turchesi, kayak, palme e gabbiani.' },
+  { id: 'meadow', img: 'images/meadow.webp', en: 'Meadow', it: 'Prato',
+    den: 'Rolling grass, drifting clouds, a kite and a kitten.', dit: 'Erba mossa dal vento, nuvole, un aquilone e un gattino.' },
 ];
 const LIVE = THEMES.filter(t => t.live);
-let current = 'reef';
+let current = 'forest';
 
-/* ---------- desktop finto (1280×800, scalato per stare nella pagina) ---------- */
-const W = 1280, H = 800;
-const ICONS = [
-  { k: 'folder', en: 'Projects', it: 'Progetti', x: 1172, y: 46 },
-  { k: 'folder', en: 'Holiday photos', it: 'Foto vacanze', x: 1172, y: 150 },
-  { k: 'doc', en: 'Notes.txt', it: 'Note.txt', x: 1172, y: 254 },
-  { k: 'pdf', en: 'Invoice.pdf', it: 'Fattura.pdf', x: 1172, y: 358 },
-  { k: 'photo', en: 'Sunset.jpg', it: 'Tramonto.jpg', x: 1072, y: 46 },
-  { k: 'sheet', en: 'Budget.numbers', it: 'Spese.numbers', x: 1072, y: 150 },
-  { k: 'folder', en: 'Recipes', it: 'Ricette', x: 470, y: 330 },
-  { k: 'photo', en: 'Screenshot.png', it: 'Schermata.png', x: 575, y: 360 },
+/* ---------- the fake desktop: its size follows the shape of the hero ---------- */
+let W = 1280, H = 800;
+const ICONS = [   // r: distance from the right edge, as Finder lays them out
+  { k: 'folder', en: 'Projects', it: 'Progetti', r: 108, y: 46 },
+  { k: 'folder', en: 'Holiday photos', it: 'Foto vacanze', r: 108, y: 150 },
+  { k: 'doc', en: 'Notes.txt', it: 'Note.txt', r: 108, y: 254 },
+  { k: 'pdf', en: 'Invoice.pdf', it: 'Fattura.pdf', r: 108, y: 358, wide: true },
+  { k: 'photo', en: 'Sunset.jpg', it: 'Tramonto.jpg', r: 208, y: 46, wide: true },
+  { k: 'sheet', en: 'Budget.numbers', it: 'Spese.numbers', r: 208, y: 150, wide: true },
+  { k: 'folder', en: 'Recipes', it: 'Ricette', r: 560, y: 470 },
 ];
-const IW = 92, IH = 92;   // ingombro di un'icona (immagine + nome), in px del desktop finto
-const desk = $('#desk'), stage = $('#stage'), screen = $('#screen'), frame = $('#theme'), tip = $('#tip');
+const IW = 92, IH = 92;
+const desk = $('#desk'), stage = $('#stage'), screen = $('#screen'), frame = $('#theme'), tip = $('#tip'), head = $('#headline');
 let scale = 1, ready = false, visible = true;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function renderIcons() {
   desk.textContent = '';
   ICONS.forEach((ic, i) => {
+    if (ic.hide) return;
     const el = document.createElement('div');
-    el.className = 'icon'; el.dataset.i = i;
+    el.className = 'icon' + (ic.sel ? ' sel' : ''); el.dataset.i = i;
     el.style.left = ic.x + 'px'; el.style.top = ic.y + 'px';
     el.innerHTML = `<div class="art"><svg><use href="#i-${ic.k}"/></svg></div><span>${it() ? ic.it : ic.en}</span>`;
     desk.appendChild(el);
   });
 }
 
+// the headline is an "icon" too: the landscape opens a clearing around its lines
+function headRects() {
+  const pad = 14, x = head.offsetLeft - pad, y = head.offsetTop - pad, w = head.offsetWidth + 2 * pad, h = head.offsetHeight + 2 * pad, out = [];
+  const nx = Math.max(1, Math.round(w / 110)), ny = Math.max(1, Math.round(h / 90));
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++)
+    out.push([x + w * i / nx - 16, y + h * j / ny - 10, x + w * (i + 1) / nx + 16, y + h * (j + 1) / ny + 10]);
+  return out;
+}
 function send(m) { if (ready && frame.contentWindow) frame.contentWindow.postMessage(m, '*'); }
 function sendIcons() {
   const k = window.devicePixelRatio || 1;
-  send({ t: 'icons', vis: true, r: ICONS.map(ic => [ic.x * k, ic.y * k, (ic.x + IW) * k, (ic.y + IH) * k]) });
+  send({ t: 'icons', vis: true, r: ICONS.filter(ic => !ic.hide).map(ic => [ic.x, ic.y, ic.x + IW, ic.y + IH]).concat(headRects()).map(r => r.map(v => v * k)) });
 }
 
-function fit() { scale = screen.clientWidth / W; stage.style.transform = `scale(${scale})`; }
+let fitT = 0;
+function fit() {
+  const cw = screen.clientWidth, ch = screen.clientHeight, narrow = cw < 700;
+  scale = narrow ? cw / 560 : Math.max(cw / 1440, ch / 900, 0.72);
+  W = cw / scale; H = ch / scale;
+  stage.style.width = W + 'px'; stage.style.height = H + 'px'; stage.style.transform = `scale(${scale})`;
+  stage.classList.toggle('narrow', narrow);
+  head.style.left = (narrow ? 36 : 76) + 'px'; head.style.top = (narrow ? 420 : 112) + 'px';
+  ICONS.forEach(ic => {
+    ic.hide = narrow && !!ic.wide;
+    if (ic.moved) { ic.x = Math.min(ic.x, W - IW); ic.y = Math.min(ic.y, H - IH); return; }
+    const far = ic.r > 300;
+    ic.x = W - (narrow && far ? 420 : ic.r);
+    ic.y0 ??= ic.y; ic.y = narrow && far ? 190 : ic.y0;
+  });
+  renderIcons();
+  clearTimeout(fitT); fitT = setTimeout(sendIcons, 200);
+}
 new ResizeObserver(fit).observe(screen);
 
 function loadTheme(id) {
   const t = THEMES.find(x => x.id === id);
   current = id; ready = false;
   screen.style.setProperty('--stage-bg', t.bg);
+  screen.style.setProperty('--hero-ink', t.ink || '#fff');
+  screen.style.setProperty('--hero-shadow', t.ink ? 'none' : '0 2px 20px rgba(0,0,0,.3)');
   frame.classList.remove('on');
   frame.src = 'themes/' + id + '.html?embed';
   renderPicker();
@@ -504,30 +458,33 @@ addEventListener('message', ev => {
   send({ t: 'pause', v: !visible || reduced });
 });
 
-// trascinamento delle icone e clic sull'acqua
+// dragging icons; clicks ripple only on the water themes, as in the app
 let drag = null, lastSend = 0, sendT = 0, tipShown = true;
 function hideTip() { if (tipShown) { tipShown = false; tip.classList.add('gone'); } }
 function local(ev) { const r = stage.getBoundingClientRect(); return { x: (ev.clientX - r.left) / scale, y: (ev.clientY - r.top) / scale }; }
-function select(el) { desk.querySelectorAll('.icon.sel').forEach(e => e !== el && e.classList.remove('sel')); if (el) el.classList.add('sel'); }
+function select(ic) { ICONS.forEach(x => { x.sel = x === ic; }); desk.querySelectorAll('.icon').forEach(e => e.classList.toggle('sel', ICONS[+e.dataset.i] === ic)); }
 
 desk.addEventListener('pointerdown', ev => {
-  const el = ev.target.closest('.icon');
-  const p = local(ev);
-  if (!el) { select(null); send({ t: 'ripple', x: p.x, y: p.y }); hideTip(); return; }
+  const el = ev.target.closest('.icon'), p = local(ev);
+  if (!el) {
+    select(null);
+    if (THEMES.find(t => t.id === current).ripples) send({ t: 'ripple', x: p.x, y: p.y });
+    return;
+  }
   const ic = ICONS[+el.dataset.i];
-  select(el);
+  select(ic);
   drag = { ic, el, dx: p.x - ic.x, dy: p.y - ic.y, moved: false };
   el.setPointerCapture(ev.pointerId);
 });
 desk.addEventListener('pointermove', ev => {
   if (!drag) return;
   const p = local(ev), ic = drag.ic;
+  ic.moved = true;
   ic.x = Math.max(0, Math.min(W - IW, p.x - drag.dx));
   ic.y = Math.max(30, Math.min(H - IH, p.y - drag.dy));
   drag.el.style.left = ic.x + 'px'; drag.el.style.top = ic.y + 'px';
   if (!drag.moved) { drag.moved = true; drag.el.classList.add('drag'); hideTip(); }
-  // il paesaggio segue l'icona mentre la sposti (al massimo ~8 volte al secondo)
-  const now = performance.now();
+  const now = performance.now();   // the landscape follows while you drag (about 8 times a second)
   clearTimeout(sendT);
   if (now - lastSend > 120) { lastSend = now; sendIcons(); } else sendT = setTimeout(sendIcons, 120);
 });
@@ -535,17 +492,13 @@ function endDrag() { if (!drag) return; drag.el.classList.remove('drag'); if (dr
 desk.addEventListener('pointerup', endDrag);
 desk.addEventListener('pointercancel', endDrag);
 
-$('#reseed').addEventListener('click', () => send({ t: 'settings', v: { seed: (Math.random() * 1e6) | 0 } }));
-
-// in pausa quando la demo non si vede (con "riduci movimento": il paesaggio cresce e poi resta fermo)
+// paused when the demo is off screen (with reduced motion: it grows, then stays still)
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; send({ t: 'pause', v: !visible || reduced }); }, { threshold: 0.05 }).observe(screen);
 
-function tick() {
-  $('#clock').textContent = new Date().toLocaleTimeString(it() ? 'it-IT' : 'en-US', { hour: 'numeric', minute: '2-digit' });
-}
+function tick() { $('#clock').textContent = new Date().toLocaleTimeString(it() ? 'it-IT' : 'en-US', { hour: 'numeric', minute: '2-digit' }); }
 setInterval(tick, 20000);
 
-/* ---------- scelta del tema ---------- */
+/* ---------- theme picker and gallery ---------- */
 function renderPicker() {
   const box = $('#picker'); box.textContent = '';
   LIVE.forEach(t => {
@@ -555,48 +508,34 @@ function renderPicker() {
     b.addEventListener('click', () => { if (t.id !== current) loadTheme(t.id); });
     box.appendChild(b);
   });
+  const r = document.createElement('button');
+  r.type = 'button'; r.className = 'reseed';
+  r.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>${it() ? 'Nuovo paesaggio' : 'New landscape'}`;
+  r.addEventListener('click', () => send({ t: 'settings', v: { seed: (Math.random() * 1e6) | 0 } }));
+  box.appendChild(r);
 }
-
 function renderGallery() {
   const g = $('#gallery'); g.textContent = '';
   THEMES.forEach(t => {
-    const f = document.createElement('figure');
-    f.style.setProperty('--span', t.span);
-    const name = it() ? t.it : t.en;
-    f.innerHTML = `<span class="pic"><img src="${t.img}" alt="${name}" loading="lazy" width="800" height="500"></span>
+    const f = document.createElement('figure'), name = it() ? t.it : t.en;
+    f.innerHTML = `<span class="pic"><img src="${t.img}" alt="${name}" loading="lazy" width="800" height="600"></span>
       <figcaption><h3>${name}</h3>${t.live
-        ? `<button class="try" type="button">${it() ? 'Provalo sul desktop qui sopra' : 'Try it on the desktop above'}</button>`
-        : `<span class="src">${it() ? 'da' : 'from'} Deskland Preview</span>`}<p>${it() ? t.dit : t.den}</p></figcaption>`;
+        ? `<button class="try" type="button">${it() ? 'Provalo' : 'Try it'}</button>`
+        : `<span class="src">Deskland Preview</span>`}</figcaption><figcaption><p>${it() ? t.dit : t.den}</p></figcaption>`;
     const btn = f.querySelector('.try');
-    if (btn) btn.addEventListener('click', () => { if (t.id !== current) loadTheme(t.id); $('#demo').scrollIntoView({ block: 'center' }); });
+    if (btn) btn.addEventListener('click', () => { if (t.id !== current) loadTheme(t.id); $('#demo').scrollIntoView({ block: 'start' }); });
     g.appendChild(f);
   });
 }
 
-/* ---------- benchmark (docs/benchmarks: qualità bilanciata, M3 Pro) ---------- */
-const BENCH = [['meadow', 15], ['beach', 10], ['reef', 8], ['pixel', 3], ['zen', 0], ['topo', 0], ['blueprint', 0]];
-function renderBars() {
-  const box = $('#bars');
-  box.querySelectorAll('.bar').forEach(e => e.remove());
-  const foot = box.querySelector('.foot');
-  BENCH.forEach(([id, v]) => {
-    const t = THEMES.find(x => x.id === id);
-    const row = document.createElement('div');
-    row.className = 'bar' + (v === 0 ? ' zero' : '');
-    row.innerHTML = `<span>${it() ? t.it : t.en}</span><span class="t"><i style="width:${v / 20 * 100}%"></i></span><b>${v}%</b>`;
-    box.insertBefore(row, foot);
-  });
-}
-
-/* ---------- download: link diretto allo zip dell'ultima versione ---------- */
+/* ---------- download: direct link to the latest zip ---------- */
 fetch('https://api.github.com/repos/namecoder1/lichen/releases/latest').then(r => r.ok ? r.json() : null).then(rel => {
   const zip = rel && (rel.assets || []).find(a => a.name.endsWith('.zip'));
   if (!zip) return;
-  $('#dl').href = zip.browser_download_url;
+  document.querySelectorAll('a.dl').forEach(a => { a.href = zip.browser_download_url; });
   $('#dl-meta').textContent = `${rel.tag_name}, ${Math.round(zip.size / 1e6)} MB, macOS 13+`;
 }).catch(() => {});
 
-/* ---------- copia il comando Homebrew ---------- */
 $('#copy').addEventListener('click', async ev => {
   const b = ev.currentTarget;
   try { await navigator.clipboard.writeText($('#brew-cmd').textContent); } catch (e) { return; }
@@ -605,23 +544,23 @@ $('#copy').addEventListener('click', async ev => {
   setTimeout(() => { b.innerHTML = old; }, 1600);
 });
 
-/* ---------- header ---------- */
-const hdr = $('#top');
-addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
-
-/* ---------- lingua ---------- */
-const langBtn = $('#lang');
+/* ---------- language ---------- */
+const lang = $('#lang');
 function setLang(l) {
-  root.lang = l; langBtn.textContent = l === 'it' ? 'EN' : 'IT';
+  root.lang = l;
+  $('#lang-now').textContent = l === 'it' ? 'Italiano' : 'English';
+  lang.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.l === l));
   try { localStorage.setItem('lang', l); } catch (e) {}
-  renderIcons(); renderGallery(); renderPicker(); renderBars(); tick();
+  renderIcons(); renderGallery(); renderPicker(); tick();
+  if (ready) sendIcons();   // the headline changes shape
 }
+lang.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l); lang.open = false; }));
+document.addEventListener('click', ev => { if (!lang.contains(ev.target)) lang.open = false; });
 let saved = null;
 try { saved = localStorage.getItem('lang'); } catch (e) {}
-langBtn.addEventListener('click', () => setLang(it() ? 'en' : 'it'));
 setLang(saved || ((navigator.language || '').startsWith('it') ? 'it' : 'en'));
 fit();
-loadTheme('reef');
+loadTheme('forest');
 </script>
 </body>
 </html>
