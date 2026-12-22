@@ -281,7 +281,7 @@ private struct SettingsPage: View {
                 Divider().padding(.leading, 44)
                 HStack(spacing: 10) {
                     RowIcon(symbol: "drop.circle")
-                    Text(L("Ripples on click")).font(.system(size: 12, weight: .medium))
+                    Text(L("Ripples on water")).font(.system(size: 12, weight: .medium))
                     Spacer()
                     Toggle("", isOn: Binding(get: { model.ripples }, set: { model.actions?.setRipples($0) }))
                         .toggleStyle(.switch).controlSize(.small).labelsHidden()

@@ -35,14 +35,14 @@ icons are on the desktop.
 |---|---|
 | <img src="Resources/thumbs/beach.webp" width="380"><br>**Beach** (Deskland): turquoise coasts, kayaks, palms and gulls | <img src="Resources/thumbs/meadow.webp" width="380"><br>**Meadow** (Deskland): clouds, a kite and a kitten |
 | <img src="docs/images/zen.jpg" width="380"><br>**Zen garden**: moss islands, raked gravel, rocks and maple leaves. Static | <img src="docs/images/reef.jpg" width="380"><br>**Coral reef**: sandbanks, coral colonies, caustics and fish |
-| <img src="docs/images/pixel.jpg" width="380"><br>**Pixel RPG**: a 16-bit map with trees, flowers and pixel waves | <img src="docs/images/topo.jpg" width="380"><br>**Topographic**: contour lines, hypsometric tints and lakes. Static |
-| <img src="docs/images/blueprint.jpg" width="380"><br>**Blueprint**: drafting paper with dimensioned outlines. Static | |
+| <img src="docs/images/forest.jpg" width="380"><br>**Autumn forest**: a clearing around every icon, with mist, wind and birds | <img src="docs/images/pixel.jpg" width="380"><br>**Pixel RPG**: a 16-bit map with trees, flowers and pixel waves |
+
 
 ## Features
 
 - **Menu bar panel** in Control Center style (Liquid Glass on macOS 26+).
 - **Per-theme settings:** sliders and toggles (island size, palms, kayaks, clouds, zen rings…).
-- **Ripples:** clicking the desktop sends a wave where there is water (or a pencil mark on maps).
+- **Ripples:** clicking the desktop sends a wave across the water (Beach, Coral reef and Pixel RPG).
 - **Daylight:** golden hour, blue hour and night following the sun (estimated from the time zone,
   no location access) or the macOS dark appearance.
 - **Theme rotation:** hourly, daily or at every launch.

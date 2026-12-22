@@ -19,6 +19,9 @@ struct ThemeInfo: Identifiable, Hashable {
 
     /// Pagine che ridisegnano tutto lo schermo a ogni fotogramma con uno shader pesante (acqua, nuvole,
     /// caustiche): l'host le fa disegnare a risoluzione e fps più bassi. Misure in docs/benchmarks.
+    /// Ripples on click only where there is water to ripple.
+    var ripples: Bool { ["beach", "reef", "pixel"].contains(id) }
+
     var heavy: Bool { page.hasPrefix("deskland/") || id == "reef" }
 
     /// Anteprima: Resources/thumbs/<id>.(jpg|png|webp)
@@ -35,12 +38,10 @@ enum ThemeCatalog {
               tagline: L("Moss, rocks and raked gravel"), credit: nil),
         .init(id: "reef",      name: L("Coral reef"), page: "lichen/reef.html",      category: .nature,  symbol: "fish",
               tagline: L("Corals, caustics and schools of fish"), credit: nil),
+        .init(id: "forest",    name: L("Autumn forest"),    page: "lichen/forest.html",     category: .nature,  symbol: "tree",
+              tagline: L("Clearings, red maples and morning mist"), credit: nil),
         .init(id: "pixel",     name: L("Pixel RPG"),       page: "lichen/pixel.html",      category: .style,   symbol: "gamecontroller",
               tagline: L("A 16-bit world map"), credit: nil),
-        .init(id: "topo",      name: L("Topographic"),      page: "lichen/topo.html",       category: .style,   symbol: "map",
-              tagline: L("Contour lines and hypsometric tints"), credit: nil),
-        .init(id: "blueprint", name: L("Blueprint"),       page: "lichen/blueprint.html",  category: .style,   symbol: "ruler",
-              tagline: L("Drafting paper and dimensioned outlines"), credit: nil),
     ]
 
     static func byId(_ id: String?) -> ThemeInfo {

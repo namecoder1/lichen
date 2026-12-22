@@ -32,7 +32,7 @@ body:
     attributes:
       label: Theme
       multiple: true
-      options: [Beach, Meadow, Zen garden, Coral reef, Pixel RPG, Topographic, Blueprint, Screen saver, Not theme related]
+      options: [Beach, Meadow, Zen garden, Coral reef, Autumn forest, Pixel RPG, Screen saver, Not theme related]
   - type: textarea
     id: logs
     attributes:

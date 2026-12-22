@@ -26,9 +26,8 @@ Ogni tema cambia a ogni "Nuovo paesaggio". Sotto le icone c'è sempre la "terra"
 | **Spiaggia** · **Prato** | I temi di Deskland: coste turchesi con kayak e palme; prato con nuvole, aquilone e gattino |
 | **Giardino zen** | Isole di muschio, ghiaia rastrellata in anelli, rocce e foglie d'acero. Statico: zero consumi |
 | **Barriera corallina** | Banchi di sabbia, coralli a colonie, caustiche e banchi di pesci |
+| **Bosco d'autunno** | Una radura attorno a ogni icona, con nebbia, vento e uccelli |
 | **Pixel RPG** | Isole in stile mappa a 16 bit con alberelli, fiori e onde a pixel |
-| **Topografica** | Curve di livello, tinte altimetriche, laghi e reticolo. Statica |
-| **Blueprint** | Carta da progetto con contorni quotati e disegni tecnici. Statico |
 
 ## Funzioni
 

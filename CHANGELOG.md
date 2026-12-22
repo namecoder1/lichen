@@ -2,6 +2,18 @@
 
 All notable changes to Lichen. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.7.0] — unreleased
+
+### Added
+- Autumn forest: a wood seen from above, with a clearing around every icon, drifting mist, wind
+  and a flock of birds now and then.
+
+### Changed
+- Ripples on click now appear only on the water themes: Beach, Coral reef and Pixel RPG.
+
+### Removed
+- The Topographic and Blueprint themes. If one of them was selected, Lichen switches to Beach.
+
 ## [0.6.0] — 2026-11-16
 
 ### Added

@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Lichen · Autumn forest — Copyright (C) 2026 Lichen contributors — GPL-3.0-or-later -->
+<html lang="en"><head><meta charset="utf-8"><title>Lichen · Autumn forest</title></head>
+<body>
+<script src="core.js"></script>
+<script>
+'use strict';
+// An autumn wood from above. Icons sit in clearings: trees near them shrink to nothing, and grow
+// back when the icon leaves. Crowns are jittered discs, the southernmost one wins (it is in front).
+Lichen.start({
+  background: '#4c5a34',
+  sigma: 60, warp: 44, coast: 1.0,
+  animated: true, maxFps: 24,
+  params: { autumn: { def: 0.65 }, mist: { def: 0.5 }, birds: { def: 1 } },
+
+  staticFragment: `
+const float CELL = 34.0;
+vec3 crownColor(vec2 c, float h) {
+  float zone = vnoise(c / 260.0 + uSeed) * 0.65 + h * 0.45;         // patches of the same species
+  vec3 green = mix(vec3(0.15, 0.30, 0.19), vec3(0.33, 0.45, 0.20), fract(h * 13.0));
+  vec3 fall = zone < 0.38 ? vec3(0.86, 0.62, 0.20) : zone < 0.56 ? vec3(0.83, 0.42, 0.15)
+            : zone < 0.74 ? vec3(0.68, 0.25, 0.14) : vec3(0.72, 0.56, 0.22);
+  fall *= 0.86 + 0.28 * fract(h * 29.0);
+  return fract(h * 7.3 + zone * 0.4) < uP_autumn ? fall : green;
+}
+void main() {
+  vec2 p = cssPos();
+  float s = fieldS(p);
+  // the clearing: grass, dry patches, fallen leaves towards the trees
+  vec3 col = mix(vec3(0.34, 0.42, 0.22), vec3(0.46, 0.51, 0.27), tex(p, 190.0).r);
+  col = mix(col, vec3(0.55, 0.49, 0.28), smoothstep(0.55, 0.9, tex(p + 80.0, 260.0).g) * 0.6);
+  col *= 0.93 + 0.14 * tex(p * vec2(2.2, 0.8), 34.0).a;
+  vec2 lc = floor(p / 7.0), lo = (p - (lc + 0.2 + 0.6 * hash22(lc + uSeed)) * 7.0) * rot(hash12(lc) * 6.28);
+  float lh = hash12(lc + 31.0 + uSeed);
+  if (lh < 0.05 + 0.30 * smoothstep(-50.0, 5.0, s) && length(lo * vec2(1.0, 1.8)) < 2.1)
+    col = mix(vec3(0.80, 0.48, 0.16), vec3(0.66, 0.26, 0.12), fract(lh * 91.0));
+  col = mix(col, vec3(0.16, 0.19, 0.11), smoothstep(4.0, 40.0, s));   // undergrowth
+
+  float best = -1e9, bestEdge = 0.0, shade = 0.0, lit = 0.0;
+  vec3 crown = vec3(0.0);
+  vec2 g = floor(p / CELL);
+  for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
+    vec2 id = g + vec2(i, j);
+    vec2 c = (id + 0.5 + (hash22(id + uSeed) - 0.5) * 0.85) * CELL;
+    float h = hash12(id + 5.7 + uSeed);
+    float grow = smoothstep(2.0, 34.0, fieldS(c) + (h - 0.5) * 16.0);
+    if (grow < 0.05) continue;
+    float R = (17.0 + 13.0 * h) * grow;
+    vec2 o = p - c;
+    shade = max(shade, 1.0 - smoothstep(R * 0.75, R * 1.12, length(o - vec2(6.0, 9.0) * grow)));
+    bool fir = fract(h * 7.3 + (vnoise(c / 260.0 + uSeed) * 0.65 + h * 0.45) * 0.4) >= uP_autumn && fract(h * 41.0) > 0.45;
+    float a = atan(o.y, o.x), r = length(o), rim;
+    float spoke = abs(fract(a / 6.2832 * 11.0 + h) * 2.0 - 1.0);                      // 1 on a branch tip, 0 between
+    if (fir) { R *= 0.78; rim = R * (0.84 + 0.14 * smoothstep(0.2, 1.0, spoke)); }      // a narrower, softly pointed crown
+    else rim = R * (0.88 + 0.10 * sin(a * 5.0 + h * 40.0) * sin(a * 3.0 + h * 17.0)) + (tex(p, 70.0).b - 0.5) * 3.5;
+    if (r > rim || c.y + h * 9.0 < best) continue;
+    best = c.y + h * 9.0; bestEdge = rim - r;
+    float dome = sqrt(max(1.0 - r * r / (rim * rim), 0.0));
+    vec3 n = normalize(vec3(o / rim, dome + 0.25));
+    lit = 0.52 + 0.62 * max(dot(n, normalize(vec3(-0.55, -0.65, 0.6))), 0.0);
+    if (fir) lit *= 0.86 + 0.22 * smoothstep(0.1, 0.9, spoke) * (r / rim);   // branches catch the light towards the tips
+    else {                                                    // clumps of leaves, soft
+      vec3 v = voronoi((p + h * 500.0) / 7.5);
+      lit *= 0.86 + 0.22 * smoothstep(0.0, 0.8, 1.0 - v.x) + 0.05 * (v.z - 0.5);
+    }
+    lit *= 0.78 + 0.22 * smoothstep(0.0, 4.0, rim - r);            // darker rim, so crowns separate
+    crown = crownColor(c, h);
+  }
+  if (best > -1e8) col = mix(crown * lit * 1.04, col, 1.0 - smoothstep(0.0, 1.2, bestEdge)); else col *= 1.0 - 0.46 * shade;
+  outColor = vec4(col, best > -1e8 ? 1.0 : 0.0);
+}`,
+
+  fragment: `
+// one bird: two curved wings that beat
+float bird(vec2 o, float beat) {
+  float x = abs(o.x), wing = 1.6 + 2.6 * beat;
+  return (1.0 - smoothstep(0.7, 1.7, abs(o.y + x * 0.42 - wing * sin(min(x / 8.0, 1.0) * 3.14) * 0.6))) * step(x, 8.5);
+}
+void main() {
+  vec2 p = cssPos();
+  vec4 st = staticTexel();
+  vec3 col = st.rgb;
+  // wind: broad gusts brighten the crowns as they pass
+  float gust = tex(p * 0.7 - vec2(uTime * 26.0, uTime * 11.0), 620.0).r;
+  col *= 1.0 + st.a * 0.16 * (gust - 0.45);
+  // clicks send a gust too
+  col *= 1.0 + 0.55 * rippleRing(p) * (0.4 + 0.6 * st.a) + 0.10 * ripple(p);
+  // low mist, kept off the clearings so icons stay readable
+  float m = tex(p + vec2(uTime * 7.0, -uTime * 2.0), 1100.0).r * 0.6 + tex(p - vec2(uTime * 4.0, 0.0), 700.0).g * 0.4;
+  col = mix(col, vec3(0.88, 0.87, 0.80), smoothstep(0.50, 0.92, m) * 0.62 * uP_mist * smoothstep(-5.0, 70.0, fieldS(p)));
+  if (uP_birds > 0.5) {                                        // a small flock crossing now and then
+    float T = uTime / 46.0, leg = floor(T), f = fract(T);
+    float y0 = uView.y * (0.2 + 0.55 * hash12(vec2(leg, 3.0)));
+    vec2 lead = vec2(mix(-160.0, uView.x + 160.0, f), y0 + 70.0 * sin(f * 5.0 + leg));
+    if (abs(p.x - lead.x + 60.0) < 170.0 && abs(p.y - lead.y) < 130.0) for (int i = 0; i < 7; i++) {
+      float k = float((i + 1) / 2), side = mod(float(i), 2.0) * 2.0 - 1.0;
+      vec2 c = lead + vec2(-k * 25.0, side * k * 17.0 + 3.0 * sin(uTime + k * 2.0));
+      float beat = sin(uTime * 7.0 + float(i) * 1.3) * 0.5 + 0.5;
+      vec2 o = (p - c).yx;                                     // they fly to the right
+      col = mix(col, col * 0.62, bird(vec2(p.y - c.y - 26.0, c.x + 14.0 - p.x), beat));
+      col = mix(col, vec3(0.97, 0.96, 0.92), bird(vec2(o.x, -o.y), beat));
+    }
+  }
+  outColor = vec4(col, 1.0);
+}`,
+});
+</script>
+</body></html>

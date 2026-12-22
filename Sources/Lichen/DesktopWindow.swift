@@ -49,6 +49,7 @@ final class DesktopWindow: NSWindow {
 
     /// `p` in coordinate Cocoa globali: increspatura se il punto cade su questo schermo.
     func ripple(atScreenPoint p: NSPoint) {
+        guard theme.ripples else { return }
         let f = targetScreen.frame
         guard f.contains(p) else { return }
         themeView.ripple(at: CGPoint(x: p.x - f.minX, y: f.maxY - p.y))

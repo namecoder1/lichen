@@ -11,7 +11,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-THEMES="${THEMES:-beach meadow zen reef pixel topo blueprint}"
+THEMES="${THEMES:-beach meadow zen reef forest pixel}"
 QUALITIES="${QUALITIES:-high balanced saver}"
 WARMUP="${WARMUP:-6}"      # seconds to load the theme and let the landscape grow
 SAMPLES="${SAMPLES:-8}"    # samples, one per second

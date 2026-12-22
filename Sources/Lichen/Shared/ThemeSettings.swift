@@ -58,23 +58,18 @@ extension ThemeInfo {
                 .slider("reef", L("Coral band"), "sparkles", 20...160, def: 80, step: 1),
                 .slider("fish", L("Schools of fish"), "fish", 0...4, def: 4, step: 1),
             ]
+        case "forest":
+            return [
+                .slider("sigma", L("Clearing size"), "circle.dashed", 30...120, def: 60, step: 1),
+                .slider("autumn", L("Autumn colours"), "leaf", 0...1, def: 0.65),
+                .slider("mist", L("Mist"), "cloud.fog", 0...1, def: 0.5),
+                .toggle("birds", L("Birds"), "bird"),
+            ]
         case "pixel":
             return [
                 .slider("sigma", L("Island size"), "circle.dashed", 30...100, def: 52, step: 1),
                 .slider("trees", L("Trees"), "tree", 0...0.8, def: 0.38),
                 .toggle("clouds", L("Cloud shadows"), "cloud"),
-            ]
-        case "topo":
-            return [
-                .slider("sigma", L("Hill size"), "circle.dashed", 40...140, def: 70, step: 1),
-                .slider("interval", L("Contour interval"), "line.3.horizontal", 6...24, def: 11, step: 1),
-                .toggle("grid", L("Grid"), "grid"),
-            ]
-        case "blueprint":
-            return [
-                .slider("sigma", L("Dimension distance"), "circle.dashed", 14...60, def: 26, step: 1),
-                .slider("parts", L("Gears"), "gearshape", 0...5, def: 5, step: 1),
-                .toggle("grid", L("Graph paper"), "grid"),
             ]
         default:
             return []
