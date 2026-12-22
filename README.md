@@ -13,7 +13,7 @@ Move, create or delete a file on the desktop and the landscape reshapes itself. 
 Free software under the **GPL-3.0**. Free of charge, no ads, no account.
 If you like it, you can [support the project](https://namecoder1.github.io/lichen/#support) with a voluntary donation.
 
-> Lichen is an independent macOS project inspired by [Deskland](https://deskland.app) (Windows).
+> Lichen is an independent macOS project inspired by [Deskland](https://deskland.app) (Windows, with a macOS beta).
 > The Beach and Meadow themes come from [Deskland Preview](https://github.com/BLEZZ0102/Deskland) (GPL-3.0).
 > Lichen is not affiliated with or endorsed by Deskland. See [NOTICE](NOTICE).
 

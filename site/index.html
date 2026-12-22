@@ -129,7 +129,9 @@
   .gallery .try, .gallery .src { margin-left: auto; font: 600 13px/1 var(--font); border-radius: 999px; padding: 8px 12px; white-space: nowrap; }
   .gallery .try { background: var(--soft); color: var(--ink); border: 0; cursor: pointer; }
   .gallery .try:hover { background: var(--line); }
-  .gallery .src { color: var(--muted); border: 1px solid var(--line); }
+  .gallery .src { color: var(--muted); border: 1px solid var(--line); text-decoration: none; }
+  .gallery .src:hover { color: var(--ink); }
+  footer .legal a { color: inherit; }
 
   .film { display: block; width: 100%; height: auto; border-radius: 22px; background: #000; }
 
@@ -320,8 +322,8 @@
         <a href="https://github.com/namecoder1/lichen">GitHub</a>
       </div>
     </div>
-    <p class="legal" data-en>Lichen is free software under the GPL-3.0. Beach and Meadow come from Deskland Preview (GPL-3.0). Lichen is an independent project, inspired by Deskland and not affiliated with or endorsed by it.</p>
-    <p class="legal" data-it>Lichen è software libero sotto GPL-3.0. Spiaggia e Prato vengono da Deskland Preview (GPL-3.0). Lichen è un progetto indipendente, ispirato a Deskland, non affiliato né approvato da Deskland.</p>
+    <p class="legal" data-en>Lichen is free software under the GPL-3.0. Beach and Meadow come from <a href="https://github.com/BLEZZ0102/Deskland">Deskland Preview</a> (GPL-3.0). Lichen is an independent project, inspired by <a href="https://deskland.app">Deskland</a> and not affiliated with or endorsed by it.</p>
+    <p class="legal" data-it>Lichen è software libero sotto GPL-3.0. Spiaggia e Prato vengono da <a href="https://github.com/BLEZZ0102/Deskland">Deskland Preview</a> (GPL-3.0). Lichen è un progetto indipendente, ispirato a <a href="https://deskland.app">Deskland</a>, non affiliato né approvato da Deskland.</p>
   </div>
 </footer>
 
@@ -521,7 +523,7 @@ function renderGallery() {
     f.innerHTML = `<span class="pic"><img src="${t.img}" alt="${name}" loading="lazy" width="800" height="600"></span>
       <figcaption><h3>${name}</h3>${t.live
         ? `<button class="try" type="button">${it() ? 'Provalo' : 'Try it'}</button>`
-        : `<span class="src">Deskland Preview</span>`}</figcaption><figcaption><p>${it() ? t.dit : t.den}</p></figcaption>`;
+        : `<a class="src" href="https://github.com/BLEZZ0102/Deskland">Deskland Preview ↗</a>`}</figcaption><figcaption><p>${it() ? t.dit : t.den}</p></figcaption>`;
     const btn = f.querySelector('.try');
     if (btn) btn.addEventListener('click', () => { if (t.id !== current) loadTheme(t.id); $('#demo').scrollIntoView({ block: 'start' }); });
     g.appendChild(f);

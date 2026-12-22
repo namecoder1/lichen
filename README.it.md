@@ -13,7 +13,7 @@ Quando sposti, crei o cancelli un file sulla scrivania, il paesaggio si adatta. 
 Software libero sotto licenza **GPL-3.0**. Gratis, senza pubblicità, senza account.
 Se ti piace, puoi [sostenere il progetto](https://namecoder1.github.io/lichen/#support) con una donazione volontaria.
 
-> Lichen è un progetto indipendente per macOS ispirato a [Deskland](https://deskland.app) (Windows).
+> Lichen è un progetto indipendente per macOS ispirato a [Deskland](https://deskland.app) (Windows, con una beta per macOS).
 > I temi Spiaggia e Prato vengono da [Deskland Preview](https://github.com/BLEZZ0102/Deskland) (GPL-3.0).
 > Lichen non è affiliato né approvato da Deskland. Vedi [NOTICE](NOTICE).
 
