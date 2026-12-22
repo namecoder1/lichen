@@ -2,7 +2,7 @@
 
 All notable changes to Lichen. Versions follow [Semantic Versioning](https://semver.org).
 
-## [0.7.0] — unreleased
+## [0.7.0] — 2026-12-22
 
 ### Added
 - Autumn forest: a wood seen from above, with a clearing around every icon, drifting mist, wind
